@@ -1,0 +1,9 @@
+# Experiment dependencies on 64-bit Windows with CPython 3.12.10.
+# The CPU wheel is indexed separately.
+--extra-index-url https://download.pytorch.org/whl/cpu
+-r environment-windows.lock
+
+# Additional pins for declared workbook support and local package builds.
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+wheel==0.45.1
