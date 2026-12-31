@@ -1,0 +1,53 @@
+{
+  "controller": "sac_dr",
+  "regime": "central_60",
+  "observation_features": [
+    "q_error",
+    "qd_error",
+    "q_ref",
+    "qd_ref",
+    "qdd_ref",
+    "sin_q_ref",
+    "t"
+  ],
+  "reward_weights": {
+    "tracking": 1.5926970096042108,
+    "velocity": 0.579944928314189,
+    "action": 0.0280785058439834,
+    "smoothness": 0.061836855074268685,
+    "rom": 0.33422676136039337
+  },
+  "barrier_width": 0.08726646259971647,
+  "sac": {
+    "learning_rate": 3.526361690206212e-05,
+    "network_width": 128,
+    "network_depth": 2,
+    "batch_size": 512,
+    "tau": 0.004271837835406722,
+    "gamma": 0.9763114623359083,
+    "target_entropy": -0.18322227346148626,
+    "ent_coef": "auto_0.014566801275312735",
+    "buffer_size": 100000,
+    "learning_starts": 1000,
+    "train_freq": 1,
+    "gradient_steps": 1
+  },
+  "provenance": {
+    "controller": "sac_dr",
+    "n_trials_requested": 100,
+    "train_steps": 40000,
+    "regime": "central_60",
+    "level": "nominal",
+    "sampler_seed": 20261202,
+    "bank_seed": 20261127,
+    "bank_sha256": "9dff659729491bd60d8c0905cf56da1fdd02da7c12d8cdf41d71f75fd709eb47",
+    "bank_path": "tuning/logs/tune_bank.npz",
+    "device": "cpu",
+    "torch_threads": 1,
+    "std_margin_definition": "std of 200 patient means across four tasks (ddof=0)",
+    "pass_rate_definition": "fraction of 800 patient-task margins >= 0",
+    "trial_id": 60,
+    "mean_margin": -6.580723486164885,
+    "training_seed": 1772398309
+  }
+}
