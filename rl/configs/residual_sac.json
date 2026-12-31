@@ -1,0 +1,64 @@
+{
+  "controller": "residual_sac",
+  "regime": "central_60",
+  "observation_features": [
+    "q_error",
+    "qd_error",
+    "q_ref",
+    "qd_ref",
+    "qdd_ref",
+    "sin_q_ref",
+    "t"
+  ],
+  "reward_weights": {
+    "tracking": 1.8408691700823292,
+    "velocity": 0.7769927059531389,
+    "action": 0.06569328283722159,
+    "smoothness": 0.00019788500578808168,
+    "rom": 1.7830541501153137,
+    "residual_effort": 0.3180491126855335,
+    "residual_smoothness": 0.18438681912477933
+  },
+  "barrier_width": 0.08726646259971647,
+  "sac": {
+    "learning_rate": 4.151679684073823e-05,
+    "network_width": 256,
+    "network_depth": 3,
+    "batch_size": 512,
+    "tau": 0.0014208084604112982,
+    "gamma": 0.9711723893177004,
+    "target_entropy": "auto",
+    "ent_coef": 0.01833667449433549,
+    "buffer_size": 100000,
+    "learning_starts": 1000,
+    "train_freq": 1,
+    "gradient_steps": 1
+  },
+  "residual_scale": 4.202777927290165,
+  "pid_params": {
+    "dt": 0.005,
+    "kp": 110.83673224461806,
+    "ki": 0.0404817713045158,
+    "kd": 12.787096492312514,
+    "integral_limit": 0.14003969417721646,
+    "inertia_feedforward": true
+  },
+  "provenance": {
+    "controller": "residual_sac",
+    "n_trials_requested": 100,
+    "train_steps": 10000,
+    "regime": "central_60",
+    "level": "nominal",
+    "sampler_seed": 20261202,
+    "bank_seed": 20261127,
+    "bank_sha256": "9dff659729491bd60d8c0905cf56da1fdd02da7c12d8cdf41d71f75fd709eb47",
+    "bank_path": "tuning/logs/tune_bank.npz",
+    "device": "cpu",
+    "torch_threads": 4,
+    "std_margin_definition": "std of 200 patient means across four tasks (ddof=0)",
+    "pass_rate_definition": "fraction of 800 patient-task margins >= 0",
+    "trial_id": 77,
+    "mean_margin": 0.045369043007260385,
+    "training_seed": 1355100696
+  }
+}
